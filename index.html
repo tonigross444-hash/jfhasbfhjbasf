@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lern-Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <button class="brand" id="brandButton" type="button">Lern-Dashboard</button>
+            <nav class="main-nav" aria-label="Hauptnavigation">
+                <button class="nav-item active" type="button" data-tab="dashboard">Dashboard</button>
+                <button class="nav-item" type="button" data-tab="files">Dateien</button>
+                <button class="nav-item" type="button" data-tab="todo">To-Do</button>
+                <button class="nav-item" type="button" data-tab="calendar">Kalender</button>
+                <button class="nav-item" type="button" data-tab="timer">Timer</button>
+                <button class="nav-item" type="button" data-tab="game">Spiel</button>
+            </nav>
+        </header>
+
+        <main class="content">
+            <section id="dashboard" class="panel active" aria-labelledby="dashboard-heading">
+                <div class="dashboard-card">
+                    <div class="clock" id="clock">00:00:00</div>
+                    <div class="clock-note" id="date">Heute</div>
+                </div>
+            </section>
+
+            <section id="files" class="panel" aria-labelledby="files-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="files-heading">Dateien</h1>
+                        <p>Speichere Dateinamen und öffne sie direkt aus der Übersicht.</p>
+                    </div>
+                </div>
+                <div class="card file-card">
+                    <div class="file-actions">
+                        <button class="primary-button" id="uploadButton">Datei hochladen</button>
+                        <input type="file" id="fileInput" hidden>
+                    </div>
+                    <ul id="fileList" class="file-list"></ul>
+                </div>
+            </section>
+
+            <section id="todo" class="panel" aria-labelledby="todo-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="todo-heading">To-Do</h1>
+                        <p>Notiere Aufgaben und hake erledigte Punkte ab.</p>
+                    </div>
+                </div>
+                <div class="card todo-card">
+                    <div class="todo-input-group">
+                        <input type="text" id="todoInput" placeholder="Neue Aufgabe eingeben">
+                        <button class="primary-button" id="addTodoBtn">Hinzufügen</button>
+                    </div>
+                    <ul id="todoList" class="todo-list"></ul>
+                </div>
+            </section>
+
+            <section id="calendar" class="panel" aria-labelledby="calendar-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="calendar-heading">Kalender</h1>
+                        <p>Monatsansicht mit Terminen und Erinnerungen.</p>
+                    </div>
+                </div>
+                <div class="card calendar-card">
+                    <div class="calendar-controls">
+                        <button class="secondary-button" id="prevMonth">Vorheriger Monat</button>
+                        <div class="month-label" id="monthYear"></div>
+                        <button class="secondary-button" id="nextMonth">Nächster Monat</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+            </section>
+
+            <section id="timer" class="panel" aria-labelledby="timer-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="timer-heading">Timer</h1>
+                        <p>Stoppuhr für deine konzentrierten Lernphasen.</p>
+                    </div>
+                </div>
+                <div class="card timer-card">
+                    <div class="timer-display" id="timerDisplay">00:00:00</div>
+                    <div class="timer-controls">
+                        <button class="secondary-button" id="startTimer">Start</button>
+                        <button class="secondary-button" id="pauseTimer">Pause</button>
+                        <button class="secondary-button" id="resetTimer">Reset</button>
+                        <button class="secondary-button" id="focusTimer">25 Min. Lern-Timer</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="game" class="panel" aria-labelledby="game-heading">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="game-heading">Minispiel</h1>
+                        <p>Springe mit dem Auto über Kakteen.</p>
+                    </div>
+                </div>
+                <div class="card game-card">
+                    <div class="game-header">
+                        <div class="game-status" id="gameStatus">Drücke Start oder Space, um zu beginnen</div>
+                        <div class="game-score">Punkte: <span id="gameScore">0</span></div>
+                    </div>
+                    <canvas id="gameCanvas" width="900" height="260"></canvas>
+                    <div class="game-controls">
+                        <button class="primary-button" id="startGameBtn">Spiel starten</button>
+                        <span class="game-hint">Leertaste = Springen</span>
+                    </div>
+                    <div class="game-info" id="gameInfo">Tippe auf Start oder drücke die Leertaste, um loszulegen.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
